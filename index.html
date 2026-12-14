@@ -1,181 +1,343 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="darkreader-lock">
-  <title>Dylen Matovu | Healthcare IT, Cybersecurity & Automation Portfolio</title>
-  <meta name="description" content="Technical portfolio of Dylen Matovu: automated live data pipelines, cybersecurity and networking lab systems, and healthcare IT operations in Greater Boston.">
+  <title>Dylen Matovu | Healthcare IT, Cybersecurity &amp; Automation Portfolio</title>
+  <meta name="description" content="Technical portfolio of Dylen Matovu: automated live data pipelines, zero-trust workstation hardening, and healthcare IT operations in Greater Boston.">
   <link rel="canonical" href="https://dmglc.github.io/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://dmglc.github.io/">
-  <meta property="og:title" content="Dylen Matovu | Healthcare IT, Cybersecurity & Automation">
+  <meta property="og:title" content="Dylen Matovu | Healthcare IT, Cybersecurity &amp; Automation">
   <meta property="og:description" content="Live automated data engineering, networking and security systems, and healthcare operations portfolio.">
   <meta property="og:image" content="https://dmglc.github.io/og-card.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Dylen Matovu | Healthcare IT, Cybersecurity & Automation">
+  <meta name="twitter:title" content="Dylen Matovu | Healthcare IT, Cybersecurity &amp; Automation">
   <meta name="twitter:description" content="Live automated data engineering, networking and security systems, and healthcare operations portfolio.">
   <meta name="twitter:image" content="https://dmglc.github.io/og-card.png">
   <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
+  <canvas id="bg-mesh" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="/">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>DMGLC // DYLEN MATOVU</span>
+        <span class="brand-led" aria-hidden="true"></span>
+        <span class="brand-code">DMGLC</span>
+        <span class="brand-sep" aria-hidden="true">//</span>
+        <span class="brand-name">DYLEN MATOVU</span>
       </a>
-      <nav aria-label="Primary navigation">
-        <a href="#projects">Projects</a>
-        <a href="#systems">Systems</a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#live-work">Live Systems</a>
+        <a href="#topology">Security Lab</a>
+        <a href="#operations">Operations</a>
         <a href="#credentials">Credentials</a>
         <a href="/privacy.html">Privacy</a>
+        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle light or dark bench theme">
+          <span class="theme-icon" aria-hidden="true">&#9788;</span>
+          <span id="theme-label">LIGHT</span>
+        </button>
       </nav>
     </div>
   </header>
 
   <main id="main-content" class="wrap">
+    <!-- HERO: INSTRUMENT PANEL -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">GREATER BOSTON, MA  |  HEALTHCARE IT &amp; CYBERSECURITY</p>
-        <h1 id="hero-title">Building reliable systems between clinical operations, networking, and automation.</h1>
-        <p class="lede">
-          I am Dylen Matovu, a Clinical Administrative Coordinator in General Pediatrics and B.S. Cybersecurity &amp; Information Assurance student at Western Governors University (expected 2027). I design small, transparent, zero-bloat web pipelines and hardened local infrastructure that run cleanly without hand-holding.
-        </p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://dmglc.github.io/earth-layers-public/" target="_blank" rel="noopener">Explore Earth Layers Live</a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/dylen-matovu-799b3a23a" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn btn-ghost" href="https://github.com/Dmglc" target="_blank" rel="noopener">GitHub</a>
+        <div class="eyebrow-row">
+          <span class="live-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span id="hero-status">SYSTEMS NOMINAL · GREATER BOSTON, MA</span>
+          </span>
         </div>
+
+        <h1 id="hero-title">
+          Building <span class="accent-glow">auditable systems</span> between clinical ops, networking &amp; automation.
+        </h1>
+
+        <p class="lede">
+          I am <strong>Dylen Matovu</strong>, a Clinical Administrative Coordinator in General Pediatrics and B.S. Cybersecurity &amp; Information Assurance student at Western Governors University (expected 2027). I engineer zero-bloat web pipelines, automated privacy gates, and hardened local infrastructure that run cleanly without hand-holding.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://dmglc.github.io/earth-layers-public/" target="_blank" rel="noopener">
+            <span>Launch Earth Layers Live</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/Dmglc" target="_blank" rel="noopener">GitHub / Dmglc</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/dylen-matovu-799b3a23a" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+
+        <!-- 4-CELL TELEMETRY HUD -->
+        <dl class="hud" aria-label="Verified operational telemetry">
+          <div class="hud-cell hud-boss">
+            <dt>LIVE PIPELINE</dt>
+            <dd class="num" id="hud-pipeline">Checking...</dd>
+            <span class="hud-sub" id="hud-pipeline-sub">GitHub Actions daily cron</span>
+          </div>
+          <div class="hud-cell">
+            <dt>HELP DESK FCR</dt>
+            <dd class="num">90%</dd>
+            <span class="hud-sub">Zendesk · Win/macOS · 50+ devices</span>
+          </div>
+          <div class="hud-cell">
+            <dt>OPS VOLUME</dt>
+            <dd class="num">$500K+/yr</dd>
+            <span class="hud-sub">4 divisions · 12-person lead · 100%</span>
+          </div>
+          <div class="hud-cell">
+            <dt>PRIVACY POSTURE</dt>
+            <dd class="num">0 Trackers</dd>
+            <span class="hud-sub">CI PII gate · 0 cookies · HTTPS</span>
+          </div>
+        </dl>
       </div>
 
-      <figure class="blueprint-card" aria-labelledby="fig01-caption">
-        <svg class="cutaway-svg" viewBox="0 0 430 330" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Interactive four-layer technical architecture diagram">
-          <defs>
-            <pattern id="bp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#162336" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <rect width="430" height="330" fill="#0b1320"/>
-          <rect width="430" height="330" fill="url(#bp-grid)"/>
-          <text x="16" y="24" fill="#38bdf8" font-family="Consolas, monospace" font-size="10" font-weight="700">FIG 01 // INTERACTIVE ARCHITECTURE CUTAWAY (CLICK A LAYER)</text>
+      <!-- DUAL-MODE INTERACTIVE WORKBENCH -->
+      <div class="workbench spotlight" aria-label="Interactive architecture and live telemetry workbench">
+        <div class="wb-bar">
+          <div class="wb-dots" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </div>
+          <div class="wb-tabs" role="tablist" aria-label="Workbench view">
+            <button type="button" class="wb-tab is-active" role="tab" aria-selected="true" data-wb="cutaway">01 // CUTAWAY</button>
+            <button type="button" class="wb-tab" role="tab" aria-selected="false" data-wb="console">02 // LIVE CONSOLE</button>
+          </div>
+          <span class="wb-badge">KEYS 1-4</span>
+        </div>
 
-          <circle cx="165" cy="175" r="122" fill="none" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <!-- PANEL 1: INTERACTIVE ANIMATED CUTAWAY -->
+        <div class="wb-panel" id="wb-cutaway" role="tabpanel">
+          <svg class="cutaway-svg" viewBox="0 0 540 340" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Interactive four-layer technical architecture diagram">
+            <defs>
+              <pattern id="bp-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+                <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(75,227,212,0.08)" stroke-width="1"/>
+              </pattern>
+              <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#f97316" stop-opacity="0.45"/>
+                <stop offset="65%" stop-color="#38bdf8" stop-opacity="0.12"/>
+                <stop offset="100%" stop-color="#071014" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
 
-          <g class="layer-node is-active" data-layer="interface" role="button" tabindex="0" aria-label="Layer 01 Interface">
-            <circle class="ring" cx="165" cy="175" r="98" fill="#102136" stroke="#38bdf8" stroke-width="2.2"/>
-            <line x1="252" y1="88" x2="304" y2="68" stroke="#38bdf8" stroke-width="1.5"/>
-            <text x="310" y="71" fill="#f8fafc" font-family="Consolas, monospace" font-size="11" font-weight="700">01 INTERFACE</text>
-            <text x="310" y="85" fill="#94a3b8" font-family="Consolas, monospace" font-size="9.5">Vanilla SVG / Static</text>
-          </g>
+            <rect width="540" height="340" fill="#071014"/>
+            <rect width="540" height="340" fill="url(#bp-grid)"/>
+            <circle cx="176" cy="178" r="144" fill="url(#core-glow)"/>
 
-          <g class="layer-node" data-layer="automation" role="button" tabindex="0" aria-label="Layer 02 Automation">
-            <circle class="ring" cx="165" cy="175" r="70" fill="#172c46" stroke="#f97316" stroke-width="2.2"/>
-            <line x1="234" y1="142" x2="304" y2="136" stroke="#f97316" stroke-width="1.5"/>
-            <text x="310" y="139" fill="#f8fafc" font-family="Consolas, monospace" font-size="11" font-weight="700">02 AUTOMATION</text>
-            <text x="310" y="153" fill="#94a3b8" font-family="Consolas, monospace" font-size="9.5">GitHub Actions Cron</text>
-          </g>
+            <text x="16" y="24" fill="#4be3d4" font-family="Cascadia Code, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2">FIG 01 // STACK CUTAWAY (CLICK ANY RING)</text>
 
-          <g class="layer-node" data-layer="network" role="button" tabindex="0" aria-label="Layer 03 Network">
-            <circle class="ring" cx="165" cy="175" r="43" fill="#213857" stroke="#eab308" stroke-width="2.2"/>
-            <line x1="208" y1="176" x2="304" y2="204" stroke="#eab308" stroke-width="1.5"/>
-            <text x="310" y="207" fill="#f8fafc" font-family="Consolas, monospace" font-size="11" font-weight="700">03 NETWORK</text>
-            <text x="310" y="221" fill="#94a3b8" font-family="Consolas, monospace" font-size="9.5">Tailscale ACL / DoH</text>
-          </g>
+            <!-- Outer rotating telemetry orbit -->
+            <circle class="orbit-ring" cx="176" cy="178" r="126" fill="none" stroke="#4be3d4" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="6 8"/>
 
-          <g class="layer-node" data-layer="privacy" role="button" tabindex="0" aria-label="Layer 04 Privacy">
-            <circle class="ring" cx="165" cy="175" r="18" fill="#f97316" stroke="#fde68a" stroke-width="1.8"/>
-            <line x1="181" y1="189" x2="304" y2="270" stroke="#94a3b8" stroke-width="1.5"/>
-            <text x="310" y="273" fill="#f8fafc" font-family="Consolas, monospace" font-size="11" font-weight="700">04 PRIVACY</text>
-            <text x="310" y="287" fill="#94a3b8" font-family="Consolas, monospace" font-size="9.5">CI PII Gate + No Cookies</text>
-          </g>
-        </svg>
-        <figcaption id="fig01-caption" class="cutaway-readout" aria-live="polite">
-          <span class="readout-tag" id="layer-tag">LAYER 01 // INTERFACE</span>
-          <span class="readout-text" id="layer-desc">Zero-framework HTML, CSS, and hand-coded SVG schematics built for instant load times and Dark Reader stability.</span>
-        </figcaption>
-      </figure>
+            <!-- Layer 01: Interface -->
+            <g class="layer-node is-active" data-layer="interface" role="button" tabindex="0" aria-label="Layer 01 Interface">
+              <circle class="ring" cx="176" cy="178" r="102" fill="rgba(16,38,56,0.72)" stroke="#38bdf8" stroke-width="2.4"/>
+              <polyline class="leader" points="256,112 314,68 336,68" fill="none" stroke="#38bdf8" stroke-width="1.6"/>
+              <circle cx="256" cy="112" r="3.5" fill="#38bdf8"/>
+              <text x="344" y="65" fill="#f8fafc" font-family="Cascadia Code, Consolas, monospace" font-size="11.5" font-weight="700">01 INTERFACE</text>
+              <text x="344" y="81" fill="#93a8b5" font-family="Cascadia Code, Consolas, monospace" font-size="10">Vanilla HTML / SVG</text>
+            </g>
+
+            <!-- Layer 02: Automation -->
+            <g class="layer-node" data-layer="automation" role="button" tabindex="0" aria-label="Layer 02 Automation">
+              <circle class="ring" cx="176" cy="178" r="74" fill="rgba(26,48,68,0.82)" stroke="#f97316" stroke-width="2.4"/>
+              <polyline class="leader" points="242,144 314,136 336,136" fill="none" stroke="#f97316" stroke-width="1.6"/>
+              <circle cx="242" cy="144" r="3.5" fill="#f97316"/>
+              <text x="344" y="133" fill="#f8fafc" font-family="Cascadia Code, Consolas, monospace" font-size="11.5" font-weight="700">02 AUTOMATION</text>
+              <text x="344" y="149" fill="#93a8b5" font-family="Cascadia Code, Consolas, monospace" font-size="10">GitHub Actions Cron</text>
+            </g>
+
+            <!-- Layer 03: Network -->
+            <g class="layer-node" data-layer="network" role="button" tabindex="0" aria-label="Layer 03 Network">
+              <circle class="ring" cx="176" cy="178" r="46" fill="rgba(34,58,82,0.9)" stroke="#f3c24f" stroke-width="2.4"/>
+              <polyline class="leader" points="220,188 314,204 336,204" fill="none" stroke="#f3c24f" stroke-width="1.6"/>
+              <circle cx="220" cy="188" r="3.5" fill="#f3c24f"/>
+              <text x="344" y="201" fill="#f8fafc" font-family="Cascadia Code, Consolas, monospace" font-size="11.5" font-weight="700">03 NETWORK</text>
+              <text x="344" y="217" fill="#93a8b5" font-family="Cascadia Code, Consolas, monospace" font-size="10">Tailscale ACL / DoH</text>
+            </g>
+
+            <!-- Layer 04: Privacy Core -->
+            <g class="layer-node" data-layer="privacy" role="button" tabindex="0" aria-label="Layer 04 Privacy Core">
+              <circle class="ring" cx="176" cy="178" r="20" fill="#f97316" stroke="#fde68a" stroke-width="2"/>
+              <polyline class="leader" points="192,192 314,272 336,272" fill="none" stroke="#4be3d4" stroke-width="1.6"/>
+              <circle cx="192" cy="192" r="3.5" fill="#4be3d4"/>
+              <text x="344" y="269" fill="#f8fafc" font-family="Cascadia Code, Consolas, monospace" font-size="11.5" font-weight="700">04 PRIVACY GATE</text>
+              <text x="344" y="285" fill="#93a8b5" font-family="Cascadia Code, Consolas, monospace" font-size="10">CI PII Scan · 0 Cookies</text>
+            </g>
+
+            <!-- Animated live packet dot -->
+            <circle class="pulse-pkt" cx="176" cy="52" r="3.5" fill="#4be3d4">
+              <animateTransform attributeName="transform" type="rotate" from="0 176 178" to="360 176 178" dur="14s" repeatCount="indefinite"/>
+            </circle>
+          </svg>
+
+          <div class="readout" aria-live="polite">
+            <div class="readout-head">
+              <span class="readout-tag" id="layer-tag">LAYER 01 // INTERFACE</span>
+              <span class="readout-pill" id="layer-metric">0 KB FRAMEWORKS</span>
+            </div>
+            <p class="readout-text" id="layer-desc">Zero-framework HTML, CSS, and hand-coded SVG schematics built for instant load times, print-ready output, and Dark Reader stability.</p>
+          </div>
+        </div>
+
+        <!-- PANEL 2: INTERACTIVE LIVE TELEMETRY CONSOLE -->
+        <div class="wb-panel" id="wb-console" role="tabpanel" hidden>
+          <div class="cmd-chips" role="group" aria-label="Quick inspect commands">
+            <button type="button" class="cmd-chip is-active" data-cmd="status">$ status</button>
+            <button type="button" class="cmd-chip" data-cmd="laws">$ ma-laws --latest</button>
+            <button type="button" class="cmd-chip" data-cmd="security">$ security-posture</button>
+            <button type="button" class="cmd-chip" data-cmd="certs">$ credentials</button>
+          </div>
+          <pre class="term-out" id="term-out" aria-live="polite"></pre>
+        </div>
+      </div>
     </section>
 
-    <section id="projects" class="section" aria-labelledby="projects-title">
+    <!-- PLATE 01: LIVE AUTOMATED PROOF OF WORK -->
+    <section id="live-work" class="section" aria-labelledby="live-work-title">
       <div class="section-head">
-        <p class="eyebrow">PLATE 01 // FLAGSHIP LIVE WORK</p>
-        <h2 id="projects-title">Featured Projects</h2>
+        <p class="eyebrow">PLATE 01 // LIVE AUTOMATED DATA ENGINEERING</p>
+        <h2 id="live-work-title">Earth Layers Public: Live Pipeline Feed</h2>
+        <p class="section-sub">
+          Rather than a static screenshot, the cards below fetch live JSON straight from my automated GitHub Actions pipeline at <a href="https://dmglc.github.io/earth-layers-public/" target="_blank" rel="noopener">earth-layers-public</a>.
+        </p>
       </div>
 
-      <article class="feature-card plate" data-plate="PLATE 01A // AUTOMATED PUBLIC PIPELINE">
+      <article class="plate spotlight" data-plate="PLATE 01A // LIVE CI-DRIVEN STATIC ARCHITECTURE">
         <div class="badge-row">
-          <span class="badge badge-live" id="el-telemetry">LIVE ON GITHUB PAGES | DAILY ACTIONS SCHEDULE</span>
-          <span class="badge">VANILLA JS + SVG</span>
+          <span class="badge badge-live" id="el-telemetry">SYNCING LIVE TELEMETRY...</span>
+          <span class="badge">NODE.JS + VANILLA SVG</span>
           <span class="badge">ZERO API KEYS</span>
-          <span class="badge">CI PRIVACY GATE</span>
+          <span class="badge">SELF-SCANNING PII GATE</span>
         </div>
-        <h3>Earth Layers Public: Automated Live Data Cutaway</h3>
-        <p>
-          A NASA technical-illustration inspired static web application that automatically fetches official public feeds on a daily GitHub Actions schedule, parses XML and JSON without heavy frameworks or API keys, runs a custom privacy and PII scanner before every deploy, and documents the data flow and algorithmic complexity on dedicated walkthrough pages.
-        </p>
-        <div class="spec-grid">
-          <div>
-            <span class="spec-label">Layer 1 Feed</span>
-            <strong>Massachusetts Legislature API</strong>
-            <span class="spec-sub">Live Session Laws parsed &amp; sorted daily</span>
+
+        <div class="live-grid">
+          <div class="live-box">
+            <div class="live-box-head">
+              <span class="swatch sw-sky"></span>
+              <h3>Massachusetts Legislature API (Live)</h3>
+              <span class="live-count num" id="ma-count">--</span>
+            </div>
+            <p class="live-box-meta" id="ma-meta">Fetching latest session laws from GitHub Pages...</p>
+            <ol class="feed-list" id="ma-list">
+              <li>Connecting to live feed...</li>
+            </ol>
+            <a class="inline-link" href="https://dmglc.github.io/earth-layers-public/layers/ma-rules.html" target="_blank" rel="noopener">Read MA Legislature layer walkthrough &#8594;</a>
           </div>
-          <div>
-            <span class="spec-label">Layer 2 Feed</span>
-            <strong>Official Channel Atom XML</strong>
-            <span class="spec-sub">Deterministic change detection, zero empty commits</span>
-          </div>
-          <div>
-            <span class="spec-label">Guardrails</span>
-            <strong>Pre-Publish Privacy Gate</strong>
-            <span class="spec-sub">Self-scanning regex + CI secret blocklist</span>
+
+          <div class="live-box">
+            <div class="live-box-head">
+              <span class="swatch sw-amber"></span>
+              <h3>Official Atom XML Watcher (Live)</h3>
+              <span class="live-count num" id="gta-count">--</span>
+            </div>
+            <p class="live-box-meta" id="gta-meta">Fetching deterministic change-detection feed...</p>
+            <ol class="feed-list" id="gta-list">
+              <li>Connecting to live feed...</li>
+            </ol>
+            <a class="inline-link" href="https://dmglc.github.io/earth-layers-public/layers/gta6.html" target="_blank" rel="noopener">Read Atom XML layer walkthrough &#8594;</a>
           </div>
         </div>
+
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://dmglc.github.io/earth-layers-public/" target="_blank" rel="noopener">Open Live Site</a>
-          <a class="btn btn-ghost" href="https://github.com/Dmglc/earth-layers-public" target="_blank" rel="noopener">Read Source Code</a>
+          <a class="btn btn-primary" href="https://dmglc.github.io/earth-layers-public/" target="_blank" rel="noopener">Open Full 5-Layer Earth Cutaway &#8599;</a>
+          <a class="btn btn-ghost" href="https://github.com/Dmglc/earth-layers-public" target="_blank" rel="noopener">Inspect Source &amp; Workflows</a>
         </div>
       </article>
     </section>
 
-    <section id="systems" class="section" aria-labelledby="systems-title">
+    <!-- PLATE 02: INTERACTIVE ZERO-TRUST SECURITY TOPOLOGY -->
+    <section id="topology" class="section" aria-labelledby="topology-title">
       <div class="section-head">
-        <p class="eyebrow">PLATE 02 // HANDS-ON ENGINEERING</p>
-        <h2 id="systems-title">Core Systems &amp; Operations Experience</h2>
+        <p class="eyebrow">PLATE 02 // SECURITY &amp; INFRASTRUCTURE LAB</p>
+        <h2 id="topology-title">Layered Defense &amp; Workstation Hardening</h2>
+        <p class="section-sub">Click any control node below to inspect the defense-in-depth decisions built into my personal workstation and public deployment workflow.</p>
+      </div>
+
+      <div class="plate spotlight" data-plate="PLATE 02A // INTERACTIVE CONTROL CHAIN">
+        <div class="topo-chain" role="tablist" aria-label="Security control nodes">
+          <button type="button" class="topo-node is-active" role="tab" aria-selected="true" data-topo="endpoint">
+            <span class="topo-num">01</span>
+            <strong>Endpoint Hardening</strong>
+            <span class="topo-sub">TPM 2.0 · BitLocker · Least Privilege</span>
+          </button>
+          <span class="topo-arrow" aria-hidden="true">&#8594;</span>
+          <button type="button" class="topo-node" role="tab" aria-selected="false" data-topo="dns">
+            <span class="topo-num">02</span>
+            <strong>Encrypted Transport</strong>
+            <span class="topo-sub">DNS-over-HTTPS · HTTPS Enforced</span>
+          </button>
+          <span class="topo-arrow" aria-hidden="true">&#8594;</span>
+          <button type="button" class="topo-node" role="tab" aria-selected="false" data-topo="mesh">
+            <span class="topo-num">03</span>
+            <strong>Zero-Trust Mesh</strong>
+            <span class="topo-sub">Tailscale ACLs · Default-Deny SMB</span>
+          </button>
+          <span class="topo-arrow" aria-hidden="true">&#8594;</span>
+          <button type="button" class="topo-node" role="tab" aria-selected="false" data-topo="ci">
+            <span class="topo-num">04</span>
+            <strong>Automated PII Gate</strong>
+            <span class="topo-sub">Pre-Deploy Regex · Env Secrets</span>
+          </button>
+        </div>
+
+        <div class="topo-detail" id="topo-detail" aria-live="polite">
+          <div class="topo-detail-head">
+            <span class="readout-tag" id="topo-tag">CONTROL 01 // ENDPOINT HARDENING</span>
+            <span class="readout-pill" id="topo-scope">WORKSTATION LAYER</span>
+          </div>
+          <p id="topo-desc">Hardware-backed TPM 2.0 + BitLocker full-disk encryption, host firewall tightening, endpoint threat monitoring discipline (SentinelOne experience), and repeatable OS onboarding procedures written for 50+ devices.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLATE 03: OPERATIONS & ENGINEERING TRACK RECORD -->
+    <section id="operations" class="section" aria-labelledby="ops-title">
+      <div class="section-head">
+        <p class="eyebrow">PLATE 03 // CLINICAL OPERATIONS &amp; IT EXECUTION</p>
+        <h2 id="ops-title">Hands-On Track Record</h2>
       </div>
       <div class="cards-3">
-        <article class="mini-card">
-          <h3>Network Hardening &amp; Zero-Trust Lab</h3>
-          <p>Designed a layered personal workstation defense using Tailscale least-privilege ACL grants (default-deny SMB, interface-locked RDP), encrypted DNS-over-HTTPS, TPM + BitLocker full-disk encryption, and host-level workstation hardening.</p>
+        <article class="mini-card spotlight">
+          <span class="card-kicker">IT SUPPORT &amp; ENDPOINTS</span>
+          <h3>Help Desk &amp; Security Ops</h3>
+          <p>First-contact Windows and macOS troubleshooting in Zendesk (<strong class="num">90%</strong> first-contact resolution), SentinelOne endpoint monitoring, onboarding/offboarding access controls, and OS migration playbooks covering <strong class="num">50+</strong> devices (cutting configuration errors by <strong class="num">30%</strong>).</p>
         </article>
-        <article class="mini-card">
-          <h3>Help Desk &amp; Endpoint Security</h3>
-          <p>First-contact Windows and macOS troubleshooting in Zendesk (<span class="num">90%</span> first-contact resolution), SentinelOne endpoint monitoring, onboarding/offboarding access controls, and OS migration documentation covering <span class="num">50+</span> devices.</p>
+        <article class="mini-card spotlight">
+          <span class="card-kicker">HEALTHCARE ADMINISTRATION</span>
+          <h3>Clinical &amp; Executive Ops</h3>
+          <p>Clinical Administrative Coordinator in General Pediatrics. Previously managed executive operations across <strong class="num">4</strong> divisions, <strong class="num">$500K+</strong> in annual vendor check requests, expenditure tracking databases, and hybrid A/V + Tier 1 IT support.</p>
         </article>
-        <article class="mini-card">
-          <h3>Healthcare Operations &amp; Leadership</h3>
-          <p>Clinical administration in General Pediatrics, executive operations supporting <span class="num">4</span> divisions and <span class="num">$500K+</span> annual vendor check processing, and direct supervision of a <span class="num">12</span>-person care team at <span class="num">100%</span> regulatory compliance.</p>
+        <article class="mini-card spotlight">
+          <span class="card-kicker">TEAM LEADERSHIP</span>
+          <h3>Site Supervision &amp; Compliance</h3>
+          <p>Supervised daily operations and scheduling for a <strong class="num">12</strong>-person care team at <strong class="num">100%</strong> regulatory compliance, acting as on-site technology escalation point and training new hires on protocols and reporting workflows.</p>
         </article>
       </div>
     </section>
 
+    <!-- PLATE 04: CREDENTIALS -->
     <section id="credentials" class="section" aria-labelledby="creds-title">
       <div class="section-head">
-        <p class="eyebrow">PLATE 03 // EDUCATION &amp; VERIFIED CREDENTIALS</p>
-        <h2 id="creds-title">Academic Track</h2>
+        <p class="eyebrow">PLATE 04 // ACADEMIC &amp; VERIFIED CREDENTIALS</p>
+        <h2 id="creds-title">Education &amp; Certifications</h2>
       </div>
       <div class="cards-2">
-        <article class="mini-card">
+        <article class="mini-card spotlight">
+          <span class="card-kicker">IN PROGRESS · EXPECTED 2027</span>
           <h3>Western Governors University</h3>
-          <p><strong>B.S., Cybersecurity and Information Assurance</strong> (Expected <span class="num">2027</span>). Active study focus on CompTIA A+ Core 1 &amp; Core 2, networking fundamentals, and security governance.</p>
+          <p><strong>B.S., Cybersecurity and Information Assurance</strong>. Active coursework spanning CompTIA A+ Core 1 &amp; Core 2, network architecture, cryptography, and security governance.</p>
         </article>
-        <article class="mini-card">
+        <article class="mini-card spotlight">
+          <span class="card-kicker">GRADUATED MAY 2026 · CUM LAUDE</span>
           <h3>North Shore Community College</h3>
-          <p><strong>A.S., Cybersecurity and Computer Networking</strong> (May <span class="num">2026</span>, Cum Laude, <span class="num">3.61</span> GPA) and <strong>Certificate in Computer Networking</strong> (Issued Aug <span class="num">2025</span>).</p>
-          <p><a class="inline-link" href="https://www.parchment.com/u/s/huCZ" target="_blank" rel="noopener">Verify Certificate on Parchment</a></p>
+          <p><strong>A.S., Cybersecurity and Computer Networking</strong> (<strong class="num">3.61</strong> GPA) and <strong>Certificate in Computer Networking</strong> (Issued Aug <span class="num">2025</span>).</p>
+          <p><a class="inline-link" href="https://www.parchment.com/u/s/huCZ" target="_blank" rel="noopener">Verify Certificate on Parchment &#8599;</a></p>
         </article>
       </div>
     </section>
