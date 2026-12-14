@@ -31,7 +31,7 @@
   --muted: #4b616c;
   --line: #bfd0d6;
   --line-bright: #8aa5b0;
-  --phosphor: #0a7a78;
+  --phosphor: #086e6c;
   --sky: #0369a1;
   --amber: #c2410c;
   --gold: #9a6700;
@@ -39,6 +39,10 @@
   --grid: rgba(16, 32, 41, 0.055);
   --glow-top: rgba(3, 105, 161, 0.1);
   --glow-side: rgba(194, 65, 12, 0.06);
+}
+:root[data-theme="light"] .btn-primary,
+:root[data-theme="light"] .skip-link {
+  color: #ffffff;
 }
 
 * { box-sizing: border-box; }

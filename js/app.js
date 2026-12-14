@@ -67,6 +67,7 @@
   });
 
   document.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
     if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
     var idx = Number(e.key) - 1;
     if (idx >= 0 && idx < LAYER_KEYS.length) {
@@ -222,19 +223,30 @@
 
   renderConsole("status");
 
+  function safeLink(url, fallback) {
+    return /^https:\/\//.test(url || "") ? url : fallback;
+  }
+
   function renderFeedList(listEl, countEl, metaEl, items, fallbackUrl, label) {
     if (!listEl) return;
+    while (listEl.firstChild) listEl.removeChild(listEl.firstChild);
     if (!items || !items.length) {
       if (metaEl) metaEl.textContent = "Live feed available on Earth Layers Public.";
-      listEl.innerHTML = '<li><a href="' + fallbackUrl + '" target="_blank" rel="noopener">Open ' + label + ' live feed</a></li>';
+      var fbLi = document.createElement("li");
+      var fbA = document.createElement("a");
+      fbA.href = safeLink(fallbackUrl, "https://dmglc.github.io/earth-layers-public/");
+      fbA.target = "_blank";
+      fbA.rel = "noopener";
+      fbA.textContent = "Open " + label + " live feed";
+      fbLi.appendChild(fbA);
+      listEl.appendChild(fbLi);
       return;
     }
     if (countEl) countEl.textContent = items.length + " ITEMS";
-    listEl.innerHTML = "";
     items.slice(0, 3).forEach(function (item) {
       var li = document.createElement("li");
       var title = item.title || item.name || item.headline || "Update";
-      var url = item.url || item.link || fallbackUrl;
+      var url = safeLink(item.url || item.link, fallbackUrl);
       var subMeta = item.chapter || item.date || item.published || item.updated || "";
       var a = document.createElement("a");
       a.href = url;
@@ -254,32 +266,37 @@
 
   var BASE = "https://dmglc.github.io/earth-layers-public/data/";
 
+  function setStatusFallback() {
+    var badge = document.getElementById("el-telemetry");
+    var hudP = document.getElementById("hud-pipeline");
+    if (badge) badge.textContent = "LIVE ON GITHUB PAGES | DAILY ACTIONS SCHEDULE";
+    if (hudP) hudP.textContent = "Daily CI Active";
+  }
+
   fetch(BASE + "status.json", { cache: "no-store" })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (data) {
-      if (!data) return;
+      if (!data) { setStatusFallback(); return; }
       liveState.statusJson = data;
       var badge = document.getElementById("el-telemetry");
       var hudP = document.getElementById("hud-pipeline");
       var hudSub = document.getElementById("hud-pipeline-sub");
       var heroStatus = document.getElementById("hero-status");
       var ts = data.checked || data.lastRun || data.updated || data.checkedAt;
+      var parsed = ts ? Date.parse(ts) : NaN;
       var ageText = "ACTIVE";
-      if (ts) {
-        var hrs = Math.max(0, Math.round((Date.now() - Date.parse(ts)) / 3600000));
+      if (!Number.isNaN(parsed)) {
+        var hrs = Math.max(0, Math.round((Date.now() - parsed) / 3600000));
         ageText = hrs < 24 ? hrs + "h ago" : Math.round(hrs / 24) + "d ago";
       }
       var fails = typeof data.failed === "number" ? data.failed : (typeof data.failures === "number" ? data.failures : 0);
       if (badge) badge.textContent = "LIVE ON GITHUB PAGES | CHECKED " + ageText.toUpperCase() + " | " + fails + " FAILURES";
-      if (hudP) hudP.textContent = "Checked " + ageText;
+      if (hudP) hudP.textContent = ageText === "ACTIVE" ? "Daily CI Active" : "Checked " + ageText;
       if (hudSub) hudSub.textContent = fails + " failures · GitHub Actions CI";
       if (heroStatus) heroStatus.textContent = "CI NOMINAL (" + ageText.toUpperCase() + ") · GREATER BOSTON, MA";
       renderConsole(activeCmd);
     })
-    .catch(function () {
-      var hudP = document.getElementById("hud-pipeline");
-      if (hudP) hudP.textContent = "Daily CI Active";
-    });
+    .catch(setStatusFallback);
 
   fetch(BASE + "ma-laws.json", { cache: "no-store" })
     .then(function (r) { return r.ok ? r.json() : null; })
